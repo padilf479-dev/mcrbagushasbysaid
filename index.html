@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jelajah Kosmos | Astronomi Universal</title>
+    <!-- Import Google Fonts: Space Grotesk -->
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- Import FontAwesome untuk Ikon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* CSS Variables untuk Tema Gelap Tata Surya */
+        :root {
+            --bg-color: #050510;
+            --text-primary: #ffffff;
+            --text-secondary: #b3b9c5;
+            --accent-color: #7b2cbf;
+            --accent-glow: #9d4edd;
+            --glass-bg: rgba(15, 15, 30, 0.4);
+            --glass-border: rgba(255, 255, 255, 0.1);
+        }
+
+        /* Reset dan Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Space Grotesk', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            line-height: 1.8;
+            overflow-x: hidden;
+            /* Background Laniakea / Deep Space dari Unsplash */
+            background-image: linear-gradient(to bottom, rgba(5, 5, 16, 0.8), rgba(5, 5, 16, 0.95)), 
+                              url('https://images.unsplash.com/photo-1462331940025-496dfbfc7564?q=80&w=2048&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        /* Navbar */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(5, 5, 16, 0.6);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--glass-border);
+            z-index: 1000;
+        }
+
+        nav .logo {
+            font-size: 24px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: var(--text-primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        nav ul li a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s ease, text-shadow 0.3s ease;
+        }
+
+        nav ul li a:hover {
+            color: var(--text-primary);
+            text-shadow: 0 0 10px var(--accent-glow);
+        }
+
+        /* Header / Hero Section */
+        header {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 20px;
+        }
+
+        header h1 {
+            font-size: 5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            background: linear-gradient(45deg, #ffffff, #9d4edd);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 30px rgba(157, 78, 221, 0.3);
+            animation: float 6s ease-in-out infinite;
+        }
+
+        header p {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            max-width: 800px;
+            margin-bottom: 40px;
+        }
+
+        .btn-explore {
+            padding: 15px 40px;
+            font-size: 1.1rem;
+            color: white;
+            background: linear-gradient(45deg, var(--accent-color), #3c096c);
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            text-decoration: none;
+            font-weight: 600;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 0 20px rgba(123, 44, 191, 0.4);
+        }
+
+        .btn-explore:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(123, 44, 191, 0.7);
+        }
+
+        /* Container & Glassmorphism Cards */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 80px 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 60px;
+            font-weight: 700;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: var(--accent-glow);
+            margin: 15px auto 0;
+            border-radius: 2px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 40px 30px;
+            transition: transform 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .glass-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 50%;
+            height: 100%;
+            background: linear-gradient(to right, transparent, rgba(255,255,255,0.05), transparent);
+            transform: skewX(-20deg);
+            transition: left 0.7s ease;
+        }
+
+        .glass-card:hover::before {
+            left: 150%;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(157, 78, 221, 0.5);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5), inset 0 0 20px rgba(123, 44, 191, 0.1);
+        }
+
+        .icon-wrapper {
+            font-size: 3rem;
+            color: var(--accent-glow);
+            margin-bottom: 20px;
+            display: inline-block;
+            transition: transform 0.3s ease;
+        }
+
+        .glass-card:hover .icon-wrapper {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .glass-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            color: var(--text-primary);
+        }
+
+        .glass-card p {
+            color: var(--text-secondary);
+            font-size: 1rem;
+            text-align: justify;
+        }
+
+        /* Section Lebar (Laniakea) */
+        .full-width-card {
+            grid-column: 1 / -1;
+            display: flex;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .full-width-card .content {
+            flex: 1;
+        }
+
+        .full-width-card .visual {
+            flex: 1;
+            font-size: 10rem;
+            text-align: center;
+            color: rgba(255,255,255,0.05);
+            text-shadow: 0 0 50px rgba(157, 78, 221, 0.3);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            background: rgba(5, 5, 16, 0.8);
+            border-top: 1px solid var(--glass-border);
+            margin-top: 50px;
+        }
+
+        footer p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        /* Animasi Mengambang */
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0px); }
+        }
+
+        /* Responsivitas */
+        @media (max-width: 768px) {
+            header h1 { font-size: 3rem; }
+            .full-width-card { flex-direction: column; }
+            nav { padding: 20px; flex-direction: column; gap: 15px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigasi -->
+    <nav>
+        <a href="#" class="logo">
+            <i class="fa-solid fa-meteor"></i> Kosmos
+        </a>
+        <ul>
+            <li><a href="#beranda">Beranda</a></li>
+            <li><a href="#pengetahuan">Pengetahuan</a></li>
+            <li><a href="#laniakea">Laniakea</a></li>
+        </ul>
+    </nav>
+
+    <!-- Header / Hero Section -->
+    <header id="beranda">
+        <h1>Menjelajahi Alam Semesta</h1>
+        <p>Dari titik biru pucat yang kita sebut rumah, hingga luasnya Laniakea Supercluster. Alam semesta adalah misteri terbesar yang menanti untuk diungkap, penuh dengan galaksi, lubang hitam, dan bintang-bintang yang tak terhitung jumlahnya.</p>
+        <a href="#pengetahuan" class="btn-explore">Mulai Penjelajahan <i class="fa-solid fa-shuttle-space"></i></a>
+    </header>
+
+    <!-- Konten Utama -->
+    <main class="container" id="pengetahuan">
+        <h2 class="section-title">Fenomena & Struktur Kosmik</h2>
+        
+        <div class="grid">
+            <!-- Kartu 1: Bintang dan Galaksi -->
+            <div class="glass-card">
+                <div class="icon-wrapper">
+                    <i class="fa-solid fa-star-and-crescent"></i>
+                </div>
+                <h3>Bintang & Galaksi</h3>
+                <p>Bintang adalah reaktor fusi nuklir raksasa yang menerangi kegelapan kosmos. Kumpulan dari jutaan hingga triliunan bintang, gas, dan debu kosmik yang terikat oleh gravitasi disebut Galaksi. Bima Sakti, galaksi tempat kita berada, hanyalah satu dari sekitar dua triliun galaksi yang ada di alam semesta yang dapat diamati (observable universe). Setiap titik cahaya di langit malam menyimpan potensi adanya sistem keplanetan baru yang belum pernah disaksikan manusia.</p>
+            </div>
+
+            <!-- Kartu 2: Lubang Hitam (Black Hole) -->
+            <div class="glass-card">
+                <div class="icon-wrapper">
+                    <i class="fa-solid fa-circle-notch fa-spin-pulse"></i>
+                </div>
+                <h3>Lubang Hitam</h3>
+                <p>Lubang hitam (Black Hole) adalah wilayah di ruang angkasa di mana tarikan gravitasi begitu kuat sehingga tidak ada apapun, bahkan partikel tercepat sekalipun seperti cahaya, yang bisa lolos darinya. Fenomena ini biasanya terbentuk ketika bintang masif mati dan runtuh ke dalam dirinya sendiri pada akhir siklus hidupnya dalam ledakan supernova yang luar biasa dahsyat. Di pusat hampir setiap galaksi besar, termasuk Bima Sakti, bersemayam lubang hitam supermasif.</p>
+            </div>
+
+            <!-- Kartu 3: Ekspansi Alam Semesta -->
+            <div class="glass-card">
+                <div class="icon-wrapper">
+                    <i class="fa-solid fa-arrows-to-circle"></i>
+                </div>
+                <h3>Ekspansi Kosmik</h3>
+                <p>Sejak peristiwa Big Bang sekitar 13,8 miliar tahun lalu, ruang angkasa itu sendiri terus mengembang. Fisikawan menemukan bahwa bukan hanya mengembang, namun kecepatannya terus meningkat, sebuah fenomena yang diyakini didorong oleh kekuatan misterius yang disebut Energi Gelap (Dark Energy). Ini berarti galaksi-galaksi yang jauh secara perlahan sedang menjauh dari kita dengan kecepatan yang luar biasa, membuat batas alam semesta semakin meluas setiap detiknya.</p>
+            </div>
+
+            <!-- Kartu 4: Laniakea Supercluster (Full Width) -->
+            <div class="glass-card full-width-card" id="laniakea">
+                <div class="content">
+                    <div class="icon-wrapper">
+                        <i class="fa-brands fa-space-awesome"></i>
+                    </div>
+                    <h3>Laniakea Supercluster</h3>
+                    <p>Nama "Laniakea" berasal dari bahasa Hawaii yang berarti "Surga yang Tak Terukur". Laniakea adalah supergugus galaksi raksasa yang menjadi "rumah agung" bagi Bima Sakti dan sekitar 100.000 galaksi lainnya. Strukturnya menyerupai filamen bercahaya atau jaringan saraf kognitif kosmik raksasa yang membentang sejauh 520 juta tahun cahaya. Di dalam Laniakea, aliran galaksi terus bergerak secara perlahan menuju sebuah pusat gravitasi raksasa yang misterius, yang dikenal sebagai 'The Great Attractor' (Penarik Hebat).</p>
+                    <p style="margin-top: 15px;">Menyadari bahwa sistem tata surya kita hanyalah sebuah debu di pinggiran Galaksi Bima Sakti, dan Bima Sakti sendiri hanyalah satu titik kecil di ujung luar sayap Laniakea, menyadarkan kita betapa epik dan megahnya skala alam semesta ini.</p>
+                </div>
+                <div class="visual">
+                    <i class="fa-solid fa-globe"></i>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Kosmos. Dibuat dengan <i class="fa-solid fa-heart" style="color: #9d4edd;"></i> untuk para penggemar Astronomi.</p>
+    </footer>
+
+</body>
+</html>
